@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="अमर चन्द - नेपाली गजल र मुक्तक संग्रह">
+    <meta name="keywords" content="गजल, मुक्तक, नेपाली काव्य, अमर चन्द">
+    <meta name="author" content="Amar Chand">
+    <title>अमर चन्द - गजल र मुक्तक संग्रह</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #667eea;
+            --secondary-color: #764ba2;
+            --text-color: #333;
+            --light-bg: #f8f9fa;
+            --white: #ffffff;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --shadow-hover: 0 8px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        header {
+            background: rgba(0, 0, 0, 0.85);
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+            pointer-events: none;
+        }
+
+        header > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        header h1 {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        header .subtitle {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            margin-bottom: 0.5rem;
+        }
+
+        header .tagline {
+            font-size: 0.95rem;
+            opacity: 0.8;
+            font-style: italic;
+        }
+
+        nav {
+            background: rgba(0, 0, 0, 0.95);
+            padding: 1rem;
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 0.7rem 1.2rem;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            font-weight: 500;
+            border: 2px solid transparent;
+        }
+
+        nav a:hover {
+            background: var(--primary-color);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(102, 126, 234, 0.3);
+        }
+
+        nav a.active {
+            background: var(--primary-color);
+            border-bottom: 3px solid white;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        .section {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .poem-card {
+            background: var(--white);
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            border-left: 5px solid var(--primary-color);
+        }
+
+        .poem-card:hover {
+            box-shadow: var(--shadow-hover);
+            transform: translateY(-4px);
+            border-left-color: var(--secondary-color);
+        }
+
+        .poem-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            font-size: 1.6rem;
+            border-bottom: 2px solid var(--light-bg);
+            padding-bottom: 0.5rem;
+        }
+
+        .poem-card p {
+            line-height: 2;
+            color: #555;
+            margin-bottom: 1.5rem;
+            white-space: pre-wrap;
+            font-size: 1.1rem;
+            text-align: justify;
+        }
+
+        .poem-meta {
+            color: #999;
+            font-size: 0.9rem;
+            margin-top: 1.5rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--light-bg);
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .recitation-link {
+            display: inline-block;
+            margin-top: 1rem;
+            padding: 0.7rem 1.5rem;
+            background: var(--primary-color);
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .recitation-link:hover {
+            background: var(--secondary-color);
+            transform: scale(1.05);
+            box-shadow: 0 4px 8px rgba(102, 126, 234, 0.3);
+        }
+
+        .about-section {
+            background: var(--white);
+            padding: 2.5rem;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            line-height: 1.9;
+        }
+
+        .about-section h2 {
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            font-size: 2rem;
+            border-bottom: 3px solid var(--light-bg);
+            padding-bottom: 0.5rem;
+        }
+
+        .about-section p {
+            margin-bottom: 1.5rem;
+            color: #555;
+            font-size: 1.05rem;
+            text-align: justify;
+        }
+
+        .contact-form {
+            background: var(--white);
+            padding: 2.5rem;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .contact-form h2 {
+            color: var(--primary-color);
+            margin-bottom: 2rem;
+            font-size: 1.8rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--text-color);
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.9rem;
+            border: 2px solid #ddd;
+            border-radius: 4px;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 140px;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .btn {
+            background: var(--primary-color);
+            color: white;
+            padding: 0.9rem 2.5rem;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .btn:hover {
+            background: var(--secondary-color);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(102, 126, 234, 0.3);
+        }
+
+        footer {
+            background: rgba(0, 0, 0, 0.9);
+            color: white;
+            text-align: center;
+            padding: 2.5rem;
+            margin-top: 4rem;
+            border-top: 3px solid var(--primary-color);
+        }
+
+        footer p {
+            margin-bottom: 0.5rem;
+            opacity: 0.9;
+        }
+
+        .social-links {
+            margin-top: 1rem;
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        .social-links a {
+            color: var(--primary-color);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            color: var(--secondary-color);
+            transform: scale(1.2);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 3rem;
+            background: var(--white);
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+        }
+
+        .empty-state p {
+            color: #999;
+            font-size: 1.1rem;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2rem;
+            }
+
+            header .subtitle {
+                font-size: 1rem;
+            }
+
+            nav {
+                gap: 0.5rem;
+            }
+
+            nav a {
+                padding: 0.5rem 0.8rem;
+                font-size: 0.9rem;
+            }
+
+            .poem-card {
+                padding: 1.5rem;
+            }
+
+            .poem-card h3 {
+                font-size: 1.3rem;
+            }
+
+            .poem-card p {
+                font-size: 1rem;
+                line-height: 1.7;
+            }
+
+            .contact-form {
+                padding: 1.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            header {
+                padding: 1.5rem 1rem;
+            }
+
+            header h1 {
+                font-size: 1.5rem;
+            }
+
+            nav a {
+                padding: 0.4rem 0.6rem;
+                font-size: 0.8rem;
+            }
+
+            .poem-meta {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>अमर चन्द</h1>
+        <div class="subtitle">गजल र मुक्तक संग्रह</div>
+        <div class="tagline">नेपाली काव्यको सुन्दर संसार</div>
+    </header>
+
+    <nav>
+        <a class="nav-link active" data-section="home">गृह</a>
+        <a class="nav-link" data-section="ghazals">गजलहरू</a>
+        <a class="nav-link" data-section="muktaks">मुक्तकहरू</a>
+        <a class="nav-link" data-section="recitations">वाचनहरू</a>
+        <a class="nav-link" data-section="contact">सम्पर्क</a>
+    </nav>
+
+    <div class="container">
+        <!-- Home Section -->
+        <div id="home" class="section active">
+            <div class="about-section">
+                <h2>स्वागतम्</h2>
+                <p>नमस्ते! यो वेबसाइटमा तपाईंलाई नेपाली गजल र मुक्तकको एक सुन्दर संसार मिलनेछ। मेरा रचनाहरू र तिनको वाचन गरिएका भिडियोहरू यहाँ राखिएको छ।</p>
+                <p>गजल र मुक्तक नेपाली साहित्यको अमूल्य धरोहर हुन्। यो वेबसाइट मेरो काव्य यात्रा र रचनात्मक अभिव्यक्तिको एक प्रतिबिम्ब हो। मेरा रचनाहरूमा जीवनको विभिन्न पक्षहरू, प्रेम, दर्शन, र समाजको चित्रण गरिएको छ।</p>
+                <p>कृपया विभिन्न खण्डहरूमा जान र मेरा रचनाहरू पढ्नुहोस्। तपाईंको प्रतिक्रिया र सुझावहरूको लागि सम्पर्क खण्ड प्रयोग गर्नुहोस्।</p>
+            </div>
+        </div>
+
+        <!-- Ghazals Section -->
+        <div id="ghazals" class="section">
+            <div class="poem-card">
+                <h3>गजल १</h3>
+                <p>तपाईंको गजल यहाँ आनुहोस्
+तपाईंको गजल यहाँ आनुहोस्
+
+रात भरि जागेर सोचें
+तपाईंको कुरा गर्दै
+मन भरि उदास भएर
+तपाईंको गजल यहाँ आनुहोस्
+
+साँझको बेला तारा हेर्दै
+तपाईंको कुरा सम्झें
+दिनभरि काम गर्दै पनि
+तपाईंको गजल यहाँ आनुहोस्</p>
+                <div class="poem-meta">
+                    <div><strong>रचनाकार:</strong> अमर चन्द</div>
+                    <div><strong>मिति:</strong> २०२६</div>
+                </div>
+            </div>
+
+            <div class="poem-card">
+                <h3>गजल २</h3>
+                <p>दोस्रो गजल यहाँ आनुहोस्
+दोस्रो गजल यहाँ आनुहोस्
+
+जीवनको यो यात्रामा
+बहुत कुरा सिखें मैले
+खुसी र दुःख दुवै पाएँ
+दोस्रो गजल यहाँ आनुहोस्
+
+मानिसहरूको भीडमा
+अकेलोपन महसुस गरें
+तर आशा हराउन सकिन
+दोस्रो गजल यहाँ आनुहोस्</p>
+                <div class="poem-meta">
+                    <div><strong>रचनाकार:</strong> अमर चन्द</div>
+                    <div><strong>मिति:</strong> २०२६</div>
+                </div>
+            </div>
+
+            <div class="poem-card">
+                <h3>गजल ३</h3>
+                <p>तेस्रो गजल यहाँ आनुहोस्
+तेस्रो गजल यहाँ आनुहोस्
+
+प्रकृतिको सौन्दर्य हेर्दै
+मन शान्त हुन्छ मेरो
+पहाडको शिखरमा बसेर
+तेस्रो गजल यहाँ आनुहोस्
+
+नदीको गीत सुनेर
+आत्मा जागिन्छ मेरो
+जीवनको अर्थ बुझिन्छ
+तेस्रो गजल यहाँ आनुहोस्</p>
+                <div class="poem-meta">
+                    <div><strong>रचनाकार:</strong> अमर चन्द</div>
+                    <div><strong>मिति:</strong> २०२६</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Muktaks Section -->
+        <div id="muktaks" class="section">
+            <div class="poem-card">
+                <h3>मुक्तक १</h3>
+                <p>यो पहिलो मुक्तक हो
+छोटो र मीठो
+मुक्तकको सौन्दर्य यसमा छ
+अलिकति शब्दमा पूरो भाव</p>
+                <div class="poem-meta">
+                    <div><strong>रचनाकार:</strong> अमर चन्द</div>
+                    <div><strong>मिति:</strong> २०२६</div>
+                </div>
+            </div>
+
+            <div class="poem-card">
+                <h3>मुक्तक २</h3>
+                <p>दोस्रो मुक्तक यहाँ
+जीवनको सुन्दरता
+प्रकृतिको शान्ति
+मनको शान्ति</p>
+                <div class="poem-meta">
+                    <div><strong>रचनाकार:</strong> अमर चन्द</div>
+                    <div><strong>मिति:</strong> २०२६</div>
+                </div>
+            </div>
+
+            <div class="poem-card">
+                <h3>मुक्तक ३</h3>
+                <p>तेस्रो मुक्तक यहाँ
+प्रेमको गहिराइ
+हृदयको कोमलता
+आत्माको पवित्रता</p>
+                <div class="poem-meta">
+                    <div><strong>रचनाकार:</strong> अमर चन्द</div>
+                    <div><strong>मिति:</strong> २०२६</div>
+                </div>
+            </div>
+
+            <div class="poem-card">
+                <h3>मुक्तक ४</h3>
+                <p>चौथो मुक्तक यहाँ
+समाजको चित्रण
+मानिसको स्वभाव
+जीवनको सत्य</p>
+                <div class="poem-meta">
+                    <div><strong>रचनाकार:</strong> अमर चन्द</div>
+                    <div><strong>मिति:</strong> २०२६</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recitations Section -->
+        <div id="recitations" class="section">
+            <div class="poem-card">
+                <h3>वाचन १</h3>
+                <p>यहाँ तपाईंको वाचन गरिएको गजल वा मुक्तक हुन सक्छ। फेसबुकमा पोस्ट गरिएका भिडियोहरूको लिङ्क यहाँ राख्न सकिन्छ।</p>
+                <a href="#" class="recitation-link">फेसबुकमा हेर्नुहोस्</a>
+                <div class="poem-meta">
+                    <div><strong>रचनाकार:</strong> अमर चन्द</div>
+                    <div><strong>मिति:</strong> २०२६</div>
+                </div>
+            </div>
+
+            <div class="poem-card">
+                <h3>वाचन २</h3>
+                <p>अर्को वाचन यहाँ राख्न सकिन्छ। तपाईंले फेसबुकमा पोस्ट गरेका वाचनहरूको लिङ्क मलाई दिनुहोस्।</p>
+                <a href="#" class="recitation-link">फेसबुकमा हेर्नुहोस्</a>
+                <div class="poem-meta">
+                    <div><strong>रचनाकार:</strong> अमर चन्द</div>
+                    <div><strong>मिति:</strong> २०२६</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contact Section -->
+        <div id="contact" class="section">
+            <div class="contact-form">
+                <h2>हामीलाई सम्पर्क गर्नुहोस्</h2>
+                <form onsubmit="handleSubmit(event)">
+                    <div class="form-group">
+                        <label for="name">नाम:</label>
+                        <input type="text" id="name" name="name" required placeholder="तपाईंको नाम लेख्नुहोस्">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">ईमेल:</label>
+                        <input type="email" id="email" name="email" required placeholder="तपाईंको ईमेल लेख्नुहोस्">
+                    </div>
+                    <div class="form-group">
+                        <label for="subject">विषय:</label>
+                        <input type="text" id="subject" name="subject" required placeholder="विषय लेख्नुहोस्">
+                    </div>
+                    <div class="form-group">
+                        <label for="message">सन्देश:</label>
+                        <textarea id="message" name="message" required placeholder="तपाईंको सन्देश लेख्नुहोस्"></textarea>
+                    </div>
+                    <button type="submit" class="btn">पठाउनुहोस्</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; २०२६ अमर चन्द - गजल र मुक्तक संग्रह। सर्वाधिकार सुरक्षित।</p>
+        <p>यो वेबसाइट नेपाली काव्यको प्रचार र प्रसारको लागि बनाइएको हो।</p>
+        <div class="social-links">
+            <a href="#" title="फेसबुक">Facebook</a>
+            <a href="#" title="ईमेल">Email</a>
+        </div>
+    </footer>
+
+    <script>
+        // Navigation functionality
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                // Remove active class from all links and sections
+                document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+                document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+                
+                // Add active class to clicked link and corresponding section
+                this.classList.add('active');
+                const sectionId = this.getAttribute('data-section');
+                document.getElementById(sectionId).classList.add('active');
+                
+                // Scroll to top
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        });
+
+        // Form submission
+        function handleSubmit(event) {
+            event.preventDefault();
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const subject = document.getElementById('subject').value;
+            const message = document.getElementById('message').value;
+            
+            // In a real application, this would send data to a server
+            alert(`धन्यवाद ${name}! तपाईंको सन्देश पठाइएको छ।\n\nविषय: ${subject}\nईमेल: ${email}`);
+            
+            // Reset form
+            event.target.reset();
+        }
+
+        // Add smooth scroll behavior
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('अमर चन्दको गजल र मुक्तक संग्रह वेबसाइट लोड भएको छ।');
+        });
+    </script>
+</body>
+</html>
